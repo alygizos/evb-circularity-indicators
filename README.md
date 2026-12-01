@@ -260,7 +260,6 @@ The LFP solid-state route differs mainly in:
 PCI is the same for both LFP routes (0.311, 95% CI 0.270–0.355; 1,000 Monte Carlo samples, ±5% input uncertainty).
 Material-level PCI values are bounded between 0 and 1, consistent with the Material Circularity Indicator on which PCI is based,
 so iron and phosphorus (no recovery credit in the baseline) contribute zero to the weighted product score.
-An earlier version of this repository reported an unbounded LFP PCI of 0.240.
 
 These differences are driven primarily by cell-precursor energy and cathode GHG assumptions.
 

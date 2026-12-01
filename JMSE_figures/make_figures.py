@@ -96,11 +96,11 @@ def chem_legend(ax, chems, **kw):
 
 
 
-# ================================================================== LFP PCI (clipped, Dec 2026)
+# ================================================================== LFP PCI (material-level PCI bounded to [0, 1])
 _LFP_PCI = None
 def lfp_pci_clipped():
     """LFP / LFP-solid PCI with material-level PCI bounded to [0, 1] (as in pci_indicator_v2.py).
-    Replaces the earlier unclipped value (0.240). Scenario transforms replicate
+    Scenario transforms replicate
     sensitivity/lfp_sensitivity_lite.py: S2 scales F_r by the recovery multiplier, S3 sets C_r."""
     global _LFP_PCI
     if _LFP_PCI is not None:
