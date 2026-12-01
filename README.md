@@ -10,9 +10,9 @@ This repository contains two self-contained analysis packages for evaluating cir
 Each package computes five circularity indicators:
 
 * **PCI** — Product Circularity Indicator
-* **CI** — Circularity Indicator
-* **CEI** — Circular Economy Indicator
-* **ECPI** — Energy Circularity Performance Indicator
+* **CI** — Circularity Index
+* **CEI** — Circular Economy Index
+* **ECPI** — Ecocircularity Performance Index
 * **M / R / E** — Composite Material, Resource, and Energy indicators
 
 Both packages are designed to run independently. No external data files are required at runtime because the necessary input CSVs are already included in each folder.
@@ -248,7 +248,7 @@ For the hydrothermal LFP route at 90% collection efficiency:
 
 |   PCI |    CI |   CEI |  ECPI |     M |     R |     E |
 | ----: | ----: | ----: | ----: | ----: | ----: | ----: |
-| 0.240 | 0.373 | 0.418 | 0.092 | 0.584 | 0.619 | 0.651 |
+| 0.311 | 0.373 | 0.418 | 0.092 | 0.584 | 0.619 | 0.651 |
 
 The LFP solid-state route differs mainly in:
 
@@ -257,7 +257,27 @@ The LFP solid-state route differs mainly in:
 | CI        |             0.350 |
 | ECPI      |             0.066 |
 
+PCI is the same for both LFP routes (0.311, 95% CI 0.270–0.355; 1,000 Monte Carlo samples, ±5% input uncertainty).
+Material-level PCI values are bounded between 0 and 1, consistent with the Material Circularity Indicator on which PCI is based,
+so iron and phosphorus (no recovery credit in the baseline) contribute zero to the weighted product score.
+An earlier version of this repository reported an unbounded LFP PCI of 0.240.
+
 These differences are driven primarily by cell-precursor energy and cathode GHG assumptions.
+
+---
+
+## Reproducing the Manuscript Figures
+
+The `JMSE_figures/` folder regenerates the figures of the manuscript (Figs. 2–8) in one consistent style:
+
+```bash
+python JMSE_figures/make_figures.py
+```
+
+Figures (PNG and PDF) and the plotted values (CSV) are written to `JMSE_figures/output/`.
+The script reads the indicator code and sensitivity results in both chemistry folders, plus the files in `JMSE_figures/inputs/`
+(baseline values, the CI comparison script, the sensitivity bar-plot helper, and the Sobol results).
+The committed outputs are identical to the figures in the published manuscript.
 
 ---
 
@@ -317,7 +337,7 @@ NMC811_codes_box/Code/ECPI/ECPI_indicator_alpha_sum.csv
 * Both boxes are self-contained and can be shared independently.
 * Indicator scripts write plots and update the cumulative results CSV.
 * The ECPI method uses the revamped raw-input / `eq2` approach, with GHG calculations handled inside `ecpi_indicator.py`.
-* For LFP, iron and phosphorus are included in the input data but are not recovered in the hydrometallurgical recycling assumptions; their recovery is set to zero across the indicators.
+* For LFP, iron and phosphorus are included in the input data but are not recovered in the hydrometallurgical recycling assumptions; their recovery is set to zero across the indicators, and their material-level PCI is bounded at zero.
 * For LFP, `compute_ci_cullen` is inlined in `ci_indicator.py`, so no shared module dependency is required.
 * Backup files such as `*_PRE_REVAMP.*` and `*_PRE_LITE.*` are pre-update versions and can be safely removed if they are no longer needed.
 * For NMC811, see `CHANGES_vs_MSEC.md` for the detailed change log.
